@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy - Your Trusted Online Medicine Store</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <meta name="description" content="Genuine medicines, healthcare devices, vitamins, and wellness essentials delivered to your doorstep." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pharmacy: {
+              50: '#eefbf3',
+              100: '#d7f4e3',
+              200: '#b2e8cb',
+              500: '#10a352',
+              600: '#078842',
+              700: '#066c35',
+              navy: '#0f2537',
+              red: '#ef4444',
+              white: '#ffffff',
+              black: '#0f172a',
+              green: '#10a352',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle custom scrollbar & modal animation */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeInScale 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-pharmacy-100 selection:text-pharmacy-700">
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Logo, Nav Links, User & Cart -->
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="assets/logo.png"
+            alt="Pharmacy Logo"
+            class="w-9 h-9 rounded-full object-contain shadow-xs group-hover:scale-105 transition-transform"
+          />
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Pharmacy</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
+          <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-pharmacy-100 text-pharmacy-700 transition-colors">Home</a>
+
+          <!-- Medicines Dropdown -->
+          <div class="relative nav-dropdown group">
+            <button type="button" class="nav-dropdown-btn flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors cursor-pointer" aria-expanded="false">
+              <span>Medicines</span>
+            </button>
+            <div class="nav-dropdown-menu hidden group-hover:block absolute left-0 top-full pt-2 w-56 z-50">
+              <div class="bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 text-sm">
+                <a href="#medicines-section" data-nav-category="all" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 font-medium">All Medicines</a>
+                <a href="#medicines-section" data-nav-search="Paracetamol" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Pain &amp; Fever Relief</a>
+                <a href="#medicines-section" data-nav-search="Omeprazole" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Digestive Care</a>
+                <a href="#medicines-section" data-nav-search="Cough" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Cough &amp; Cold</a>
+                <div class="my-1 border-t border-slate-100"></div>
+                <button type="button" data-service="prescription" class="service-trigger w-full text-left px-4 py-2 hover:bg-pharmacy-50 cursor-pointer">Upload Prescription</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health Care Dropdown -->
+          <div class="relative nav-dropdown group">
+            <button type="button" class="nav-dropdown-btn flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors cursor-pointer" aria-expanded="false">
+              <span>Health Care</span>
+            </button>
+            <div class="nav-dropdown-menu hidden group-hover:block absolute left-0 top-full pt-2 w-56 z-50">
+              <div class="bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 text-sm">
+                <a href="#medicines-section" data-nav-category="devices" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Healthcare Devices</a>
+                <a href="#medicines-section" data-nav-category="vitamins" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Vitamins &amp; Supplements</a>
+                <a href="#medicines-section" data-nav-category="ayurveda" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Ayurveda</a>
+                <a href="#medicines-section" data-nav-category="first-aid" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">First Aid</a>
+                <a href="#medicines-section" data-nav-category="personal-care" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Personal Care</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offers Dropdown -->
+          <div class="relative nav-dropdown group">
+            <button type="button" class="nav-dropdown-btn flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors cursor-pointer" aria-expanded="false">
+              <span>Offers</span>
+            </button>
+            <div class="nav-dropdown-menu hidden group-hover:block absolute left-0 top-full pt-2 w-56 z-50">
+              <div class="bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 text-sm">
+                <a href="#medicines-section" data-nav-category="all" class="nav-filter-link block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Up to 25% Off Medicines</a>
+                <a href="#offers-section" class="block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">Why Choose Us</a>
+                <button type="button" data-service="lab" class="service-trigger w-full text-left px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 cursor-pointer">Lab Test Packages</button>
+                <button type="button" data-service="reminder" class="service-trigger w-full text-left px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 cursor-pointer">Medicine Reminder</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Us Dropdown -->
+          <div class="relative nav-dropdown group">
+            <button type="button" class="nav-dropdown-btn flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors cursor-pointer" aria-expanded="false">
+              <span>Contact Us</span>
+            </button>
+            <div class="nav-dropdown-menu hidden group-hover:block absolute right-0 top-full pt-2 w-60 z-50">
+              <div class="bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 text-sm">
+                <button type="button" data-service="doctor" class="service-trigger w-full text-left px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 cursor-pointer">Online Doctor Consultation</button>
+                <button type="button" data-service="lab" class="service-trigger w-full text-left px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 cursor-pointer">Book Lab Tests</button>
+                <button type="button" data-service="contact" class="service-trigger w-full text-left px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700 cursor-pointer">24/7 Helpline &amp; Inquiry</button>
+                <a href="#services-section" class="block px-4 py-2 text-slate-700 hover:bg-pharmacy-50 hover:text-pharmacy-700">All Health Services</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right Actions: User, Cart, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="user-btn"
+            type="button"
+            class="p-2 rounded-full text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors focus:outline-none focus:ring-2 focus:ring-pharmacy-500"
+            aria-label="User profile"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </button>
+
+          <button
+            id="cart-btn"
+            type="button"
+            class="relative p-2 rounded-full text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors focus:outline-none focus:ring-2 focus:ring-pharmacy-500"
+            aria-label="Open shopping cart"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span
+              id="cart-badge"
+              class="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs transition-transform"
+            >0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-pharmacy-500"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-menu" class="hidden md:hidden pb-4 pt-1 border-t border-slate-100 space-y-1" aria-label="Mobile navigation">
+        <a href="#home" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-pharmacy-50 text-pharmacy-700">Home</a>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer list-none">
+            <span>Medicines</span>
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </summary>
+          <div class="pl-5 pr-2 py-1 space-y-1 text-sm">
+            <a href="#medicines-section" data-nav-category="all" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">All Medicines</a>
+            <a href="#medicines-section" data-nav-search="Paracetamol" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Pain &amp; Fever Relief</a>
+            <a href="#medicines-section" data-nav-search="Omeprazole" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Digestive Care</a>
+            <a href="#medicines-section" data-nav-search="Cough" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Cough &amp; Cold</a>
+            <button type="button" data-service="prescription" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-pharmacy-700 font-semibold hover:bg-pharmacy-50">Upload Prescription</button>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer list-none">
+            <span>Health Care</span>
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </summary>
+          <div class="pl-5 pr-2 py-1 space-y-1 text-sm">
+            <a href="#medicines-section" data-nav-category="devices" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Healthcare Devices</a>
+            <a href="#medicines-section" data-nav-category="vitamins" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Vitamins &amp; Supplements</a>
+            <a href="#medicines-section" data-nav-category="ayurveda" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Ayurveda</a>
+            <a href="#medicines-section" data-nav-category="first-aid" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">First Aid</a>
+            <a href="#medicines-section" data-nav-category="personal-care" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Personal Care</a>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer list-none">
+            <span>Offers</span>
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </summary>
+          <div class="pl-5 pr-2 py-1 space-y-1 text-sm">
+            <a href="#medicines-section" data-nav-category="all" class="nav-filter-link block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Up to 25% Off Medicines</a>
+            <a href="#offers-section" class="block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Why Choose Us</a>
+            <button type="button" data-service="lab" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Lab Test Packages</button>
+            <button type="button" data-service="reminder" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Medicine Reminder</button>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer list-none">
+            <span>Contact Us</span>
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </summary>
+          <div class="pl-5 pr-2 py-1 space-y-1 text-sm">
+            <button type="button" data-service="doctor" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Online Doctor Consultation</button>
+            <button type="button" data-service="lab" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">Book Lab Tests</button>
+            <button type="button" data-service="contact" class="service-trigger w-full text-left px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">24/7 Helpline &amp; Inquiry</button>
+            <a href="#services-section" class="block px-3 py-1.5 rounded-lg text-slate-600 hover:bg-pharmacy-50">All Health Services</a>
+          </div>
+        </details>
+      </nav>
+
+      <!-- Search Bar Row -->
+      <div class="pb-3.5 pt-1">
+        <form id="search-form" class="flex items-center gap-2 max-w-4xl mx-auto">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z" />
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for medicines, health products and more..."
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500 transition-all"
+            />
+          </div>
+          <button
+            type="submit"
+            class="px-5 sm:px-7 py-2.5 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 active:scale-[0.99] text-white text-sm font-semibold shadow-xs transition-all cursor-pointer shrink-0"
+          >
+            Search
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+
+    <!-- ==================== 2. HERO SECTION & TRUST STRIP ==================== -->
+    <section aria-label="Hero Banner">
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#dff6ea] via-[#eaf9f1] to-[#cbeee0] border border-emerald-100 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-6 sm:p-10 lg:px-12 lg:py-10">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-pharmacy-700 text-xs font-semibold shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-pharmacy-500 animate-pulse"></span>
+              24/7 Licensed Online Pharmacy
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+              Your Trusted<br />
+              <span class="text-pharmacy-600">Online Pharmacy</span>
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+              Genuine medicines, health products and wellness essentials delivered safely at your doorstep.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#medicines-section"
+                class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-pharmacy-600 hover:bg-pharmacy-700 text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition-all"
+              >
+                Order Now
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-service="prescription"
+                class="service-trigger inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-emerald-50 text-pharmacy-700 border border-emerald-200 font-semibold text-sm sm:text-base transition-all cursor-pointer"
+              >
+                Upload Prescription
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <img
+              src="assets/hero-pharmacy.jpg"
+              alt="Online pharmacy medicine bag, bottles, and tablets"
+              class="w-full max-w-sm lg:max-w-md rounded-2xl object-contain mix-blend-multiply drop-shadow-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Benefit Strip -->
+        <div class="bg-white/95 border-t border-emerald-100 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+          <div class="flex items-center justify-center gap-3 px-4 py-3.5">
+            <span class="w-9 h-9 rounded-lg bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Fast Delivery</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 px-4 py-3.5">
+            <span class="w-9 h-9 rounded-lg bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Genuine Medicines</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 px-4 py-3.5">
+            <span class="w-9 h-9 rounded-lg bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Best Prices</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 px-4 py-3.5">
+            <span class="w-9 h-9 rounded-lg bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Expert Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SHOP BY CATEGORY ==================== -->
+    <section id="categories-section" aria-labelledby="categories-heading" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="categories-heading" class="text-xl sm:text-2xl font-bold text-slate-900">Shop by Category</h2>
+        <button
+          id="view-all-categories"
+          type="button"
+          class="text-sm font-semibold text-pharmacy-600 hover:text-pharmacy-700 flex items-center gap-1 cursor-pointer"
+        >
+          View All
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- 6 Category Cards (rendered dynamically or static with data-category) -->
+      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <!-- Populated by js/app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. POPULAR MEDICINES ==================== -->
+    <section id="medicines-section" aria-labelledby="medicines-heading" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="medicines-heading" class="text-xl sm:text-2xl font-bold text-slate-900">Popular Medicines</h2>
+          <p id="products-subtitle" class="text-sm text-slate-500 mt-0.5">Showing all medicines &amp; wellness products</p>
+        </div>
+        <button
+          id="view-all-products"
+          type="button"
+          class="text-sm font-semibold text-pharmacy-600 hover:text-pharmacy-700 flex items-center gap-1 cursor-pointer"
+        >
+          View All
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by js/app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-products" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-800">No medicines found</h3>
+        <p class="text-sm text-slate-500">Try searching with another name or reset your category filter.</p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold cursor-pointer"
+        >
+          Show All Medicines
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WHY CHOOSE US ==================== -->
+    <section id="offers-section" aria-labelledby="why-heading">
+      <div class="bg-[#dff6ea] border border-emerald-200/80 rounded-2xl p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+          <div class="lg:col-span-3">
+            <h2 id="why-heading" class="text-xl sm:text-2xl font-bold text-slate-900">Why Choose Us?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Trusted by thousands of families for safe &amp; timely healthcare.</p>
+          </div>
+
+          <div class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-xl bg-white/70">
+              <span class="w-10 h-10 rounded-full bg-pharmacy-100 text-pharmacy-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">100% Genuine Medicines</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-xl bg-white/70">
+              <span class="w-10 h-10 rounded-full bg-pharmacy-100 text-pharmacy-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Home Delivery</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-xl bg-white/70">
+              <span class="w-10 h-10 rounded-full bg-pharmacy-100 text-pharmacy-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Secure Payments</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-xl bg-white/70">
+              <span class="w-10 h-10 rounded-full bg-pharmacy-100 text-pharmacy-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Easy Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. OTHER HEALTH SERVICES ==================== -->
+    <section id="services-section" aria-labelledby="services-heading" class="space-y-4">
+      <h2 id="services-heading" class="text-xl sm:text-2xl font-bold text-slate-900">Other Health Services</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Service 1: Online Doctor Consultation -->
+        <button
+          type="button"
+          data-service="doctor"
+          class="service-trigger flex items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-pharmacy-500 hover:shadow-md transition-all text-left cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0 group-hover:bg-pharmacy-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Online Doctor Consultation</h3>
+              <p class="text-xs text-slate-500">Video &amp; chat with specialists</p>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 group-hover:text-pharmacy-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+
+        <!-- Service 2: Book Lab Tests -->
+        <button
+          type="button"
+          data-service="lab"
+          class="service-trigger flex items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-pharmacy-500 hover:shadow-md transition-all text-left cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0 group-hover:bg-pharmacy-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Book Lab Tests</h3>
+              <p class="text-xs text-slate-500">Home sample collection</p>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 group-hover:text-pharmacy-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+
+        <!-- Service 3: Upload Prescription -->
+        <button
+          type="button"
+          data-service="prescription"
+          class="service-trigger flex items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-pharmacy-500 hover:shadow-md transition-all text-left cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0 group-hover:bg-pharmacy-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Upload Prescription</h3>
+              <p class="text-xs text-slate-500">Quick order via Rx image/PDF</p>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 group-hover:text-pharmacy-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+
+        <!-- Service 4: Medicine Reminder -->
+        <button
+          type="button"
+          data-service="reminder"
+          class="service-trigger flex items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-pharmacy-500 hover:shadow-md transition-all text-left cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center shrink-0 group-hover:bg-pharmacy-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Medicine Reminder</h3>
+              <p class="text-xs text-slate-500">Never miss a daily dose</p>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 group-hover:text-pharmacy-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-pharmacy-navy text-slate-300 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Column 1: Quick Links -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#medicines-section" class="hover:text-white transition-colors">Medicines</a></li>
+            <li><a href="#categories-section" class="hover:text-white transition-colors">Health Care</a></li>
+            <li><a href="#offers-section" class="hover:text-white transition-colors">Offers</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Help & Support -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Help &amp; Support</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services-section" class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#services-section" class="hover:text-white transition-colors">FAQs</a></li>
+            <li><a href="#services-section" class="hover:text-white transition-colors">Track Order</a></li>
+            <li><a href="#offers-section" class="hover:text-white transition-colors">Return &amp; Refund</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Policies -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Policies</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#home" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="#home" class="hover:text-white transition-colors">Shipping Policy</a></li>
+            <li><a href="#home" class="hover:text-white transition-colors">Cancellation Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Stay Connected -->
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Stay Connected</h3>
+          <p class="text-xs text-slate-400 mb-3">Follow us for health tips and exclusive medicine offers.</p>
+          <div class="flex items-center gap-3">
+            <!-- YouTube -->
+            <a href="#home" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pharmacy-600 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pharmacy-600 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pharmacy-600 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+            </a>
+            <!-- X -->
+            <a href="#home" aria-label="X" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pharmacy-600 text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-700/70 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <p>&copy; 2027 Pharmacy. All rights reserved. Designed with &hearts; <a href="#home" class="text-pharmacy-600 font-semibold hover:text-pharmacy-red">Group - Q</a>.</p>
+        <p>Licensed Online Pharmacy • Safe &amp; Genuine Healthcare</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs">
+    <aside
+      id="cart-drawer"
+      class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+    >
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h2 id="cart-title" class="text-lg font-bold text-slate-900">Your Cart</h2>
+        <button id="close-cart-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by js/app.js -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="border-t border-slate-200 p-5 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-sm text-slate-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-bold text-slate-900 text-base">৳0</span>
+        </div>
+        <div class="flex gap-2">
+          <button
+            id="clear-cart-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold cursor-pointer"
+          >
+            Clear
+          </button>
+          <button
+            id="checkout-btn"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold shadow-xs cursor-pointer"
+          >
+            Checkout Now
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SERVICE / PROFILE MODAL ==================== -->
+  <div id="service-modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      id="service-modal"
+      class="modal-animate bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h2 id="modal-title" class="text-lg font-bold text-slate-900">Service</h2>
+        <button id="close-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto space-y-4">
+        <!-- Dynamic modal content injected by js/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <!-- App Data & Logic -->
+  <script src="js/products-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

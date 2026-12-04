@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <rect width="320" height="260" fill="#ffffff"/>
+  <ellipse cx="160" cy="228" rx="62" ry="10" fill="#e2e8f0"/>
+  <rect x="122" y="38" width="76" height="24" rx="5" fill="#f59e0b"/>
+  <rect x="108" y="62" width="104" height="160" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="114" y="88" width="92" height="110" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <circle cx="160" cy="116" r="14" fill="#fbbf24"/>
+  <text x="160" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Calcium + D3</text>
+  <text x="160" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#b45309">500 mg / 400 IU</text>
+  <text x="160" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#64748b">BONE &amp; JOINT HEALTH</text>
+</svg>

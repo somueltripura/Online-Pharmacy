@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <rect width="320" height="260" fill="#ffffff"/>
+  <ellipse cx="160" cy="220" rx="90" ry="10" fill="#e2e8f0"/>
+  <!-- Tube Body -->
+  <path d="M84 98h140l20 14v36l-20 14H84V98z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="72" y="94" width="14" height="72" rx="3" fill="#e2e8f0"/>
+  <rect x="244" y="114" width="20" height="32" rx="4" fill="#10a352"/>
+  <rect x="96" y="106" width="118" height="48" rx="6" fill="#ecfdf5"/>
+  <text x="155" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Antiseptic Cream</text>
+  <text x="155" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">50 g • Cuts &amp; Burns</text>
+</svg>

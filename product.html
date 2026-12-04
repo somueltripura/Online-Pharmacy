@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — + Pharmacy</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <meta name="description" content="Detailed medicine information, dosage, safety advice, and instant online ordering." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pharmacy: {
+              50: '#eefbf3',
+              100: '#d7f4e3',
+              200: '#b2e8cb',
+              500: '#10a352',
+              600: '#078842',
+              700: '#066c35',
+              navy: '#0f2537',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-pharmacy-100 selection:text-pharmacy-700">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="assets/logo.png"
+            alt="Pharmacy Logo"
+            class="w-9 h-9 rounded-full object-contain shadow-xs group-hover:scale-105 transition-transform"
+          />
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Pharmacy</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2" aria-label="Main navigation">
+          <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors">Home</a>
+          <a href="index.html#medicines-section" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-pharmacy-100 text-pharmacy-700 transition-colors">Medicines</a>
+          <a href="index.html#categories-section" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors">Health Care</a>
+          <a href="index.html#offers-section" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors">Offers</a>
+          <a href="index.html#services-section" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html#medicines-section"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+          >
+            ← Back to Medicines
+          </a>
+
+          <button
+            id="cart-btn"
+            type="button"
+            class="relative p-2 rounded-full text-slate-600 hover:text-pharmacy-700 hover:bg-pharmacy-50 transition-colors focus:outline-none focus:ring-2 focus:ring-pharmacy-500 cursor-pointer"
+            aria-label="Open shopping cart"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span
+              id="cart-badge"
+              class="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs"
+            >0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+    <!-- Breadcrumb -->
+    <nav id="breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="index.html" class="hover:text-pharmacy-700">Home</a>
+      <span>/</span>
+      <a href="index.html#medicines-section" class="hover:text-pharmacy-700">Medicines</a>
+      <span>/</span>
+      <span id="breadcrumb-name" class="font-semibold text-slate-800 truncate">Loading...</span>
+    </nav>
+
+    <!-- Product Details Container -->
+    <section id="product-detail-container" aria-live="polite">
+      <!-- Populated by js/product-details.js -->
+    </section>
+
+    <!-- Related Medicines -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Related Medicines</h2>
+        <a href="index.html#medicines-section" class="text-sm font-semibold text-pharmacy-600 hover:text-pharmacy-700">View All →</a>
+      </div>
+      <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by js/product-details.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-pharmacy-navy text-slate-300 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>&copy; 2026 + Pharmacy. All rights reserved.</p>
+      <p>Licensed Online Pharmacy • Safe &amp; Genuine Healthcare</p>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs">
+    <aside
+      id="cart-drawer"
+      class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+    >
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h2 id="cart-title" class="text-lg font-bold text-slate-900">Your Cart</h2>
+        <button id="close-cart-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="border-t border-slate-200 p-5 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-sm text-slate-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-bold text-slate-900 text-base">৳0</span>
+        </div>
+        <div class="flex gap-2">
+          <button
+            id="clear-cart-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold cursor-pointer"
+          >
+            Clear
+          </button>
+          <button
+            id="checkout-btn"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold shadow-xs cursor-pointer"
+          >
+            Checkout Now
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/product-details.js"></script>
+</body>
+</html>

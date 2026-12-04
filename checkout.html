@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout &amp; Payment — + Pharmacy</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pharmacy: {
+              50: '#eefbf3',
+              100: '#d7f4e3',
+              200: '#b2e8cb',
+              500: '#10a352',
+              600: '#078842',
+              700: '#066c35',
+              navy: '#0f2537',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white border-b border-slate-200 shadow-2xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img
+          src="assets/logo.png"
+          alt="Pharmacy Logo"
+          class="w-9 h-9 rounded-full object-contain shadow-xs group-hover:scale-105 transition-transform"
+        />
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">Pharmacy</span>
+      </a>
+      <a href="index.html#medicines-section" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-pharmacy-700">
+        ← Continue Shopping
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CHECKOUT CARD ==================== -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Empty Cart Fallback -->
+    <div id="empty-checkout" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272" />
+        </svg>
+      </div>
+      <h1 class="text-xl font-bold text-slate-900">Your cart is empty</h1>
+      <p class="text-sm text-slate-500">Add medicines or wellness products before proceeding to checkout.</p>
+      <a href="index.html#medicines-section" class="inline-block px-6 py-2.5 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold">
+        Browse Medicines
+      </a>
+    </div>
+
+    <!-- Checkout Card -->
+    <div id="checkout-card" class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+      <!-- 3-Step Progress Header -->
+      <div class="border-b border-slate-200 px-6 sm:px-10 py-6 bg-white">
+        <div class="flex items-center justify-between max-w-xl mx-auto">
+          <!-- Step 1 -->
+          <div class="flex flex-col items-center gap-1.5 text-center">
+            <span id="step-circle-1" class="w-8 h-8 rounded-full border-2 border-pharmacy-500 bg-pharmacy-500 text-white text-xs font-bold flex items-center justify-center transition-colors">1</span>
+            <span id="step-label-1" class="text-[11px] sm:text-xs font-bold tracking-wide uppercase text-slate-800">Customer Details</span>
+          </div>
+
+          <div id="step-line-1" class="flex-1 h-0.5 bg-slate-200 mx-2 sm:mx-4 -mt-5 transition-colors"></div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col items-center gap-1.5 text-center">
+            <span id="step-circle-2" class="w-8 h-8 rounded-full border-2 border-slate-300 bg-white text-slate-400 text-xs font-bold flex items-center justify-center transition-colors">2</span>
+            <span id="step-label-2" class="text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-slate-400">Payment Method</span>
+          </div>
+
+          <div id="step-line-2" class="flex-1 h-0.5 bg-slate-200 mx-2 sm:mx-4 -mt-5 transition-colors"></div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col items-center gap-1.5 text-center">
+            <span id="step-circle-3" class="w-8 h-8 rounded-full border-2 border-slate-300 bg-white text-slate-400 text-xs font-bold flex items-center justify-center transition-colors">3</span>
+            <span id="step-label-3" class="text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-slate-400">Confirmation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: CUSTOMER DETAILS -->
+      <form id="step-1-panel" class="p-6 sm:p-10 space-y-5">
+        <div class="flex items-center justify-between">
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900">Delivery &amp; Customer Details</h1>
+          <span id="step1-item-count" class="text-xs font-semibold text-pharmacy-700 bg-pharmacy-50 px-3 py-1 rounded-full">0 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cust-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="cust-name" type="text" required placeholder="e.g. Rahim Ahmed" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500" />
+          </div>
+          <div>
+            <label for="cust-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+            <input id="cust-phone" type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500" />
+          </div>
+          <div>
+            <label for="cust-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+            <input id="cust-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500" />
+          </div>
+          <div>
+            <label for="cust-city" class="block text-xs font-semibold text-slate-700 mb-1">City / Area *</label>
+            <input id="cust-city" type="text" required placeholder="e.g. Dhanmondi, Dhaka" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="cust-address" class="block text-xs font-semibold text-slate-700 mb-1">Full Delivery Address *</label>
+          <textarea id="cust-address" rows="2" required placeholder="House, Road, Flat/Floor, Landmark..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500 focus:border-pharmacy-500"></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-lg bg-pharmacy-500 hover:bg-pharmacy-600 text-white text-sm font-bold tracking-wide uppercase shadow-sm transition-colors cursor-pointer"
+        >
+          Continue to Payment Method →
+        </button>
+      </form>
+
+      <!-- STEP 2: PAYMENT METHOD -->
+      <form id="step-2-panel" class="hidden p-6 sm:p-10 space-y-6">
+        <!-- Payment Method Selector Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Mastercard -->
+          <label class="payment-option flex items-center gap-2.5 cursor-pointer group">
+            <input type="radio" name="paymentMethod" value="mastercard" class="accent-pharmacy-600 w-4 h-4 shrink-0" />
+            <div class="flex-1 h-14 rounded-lg border border-slate-200 bg-white flex flex-col items-center justify-center p-2 group-hover:border-pharmacy-500 transition-colors">
+              <svg class="h-6 w-auto" viewBox="0 0 48 30" fill="none">
+                <circle cx="18" cy="15" r="10" fill="#EB001B"/>
+                <circle cx="30" cy="15" r="10" fill="#F79E1B" fill-opacity="0.88"/>
+              </svg>
+              <span class="text-[10px] font-semibold text-slate-600 mt-0.5">mastercard</span>
+            </div>
+          </label>
+
+          <!-- VISA -->
+          <label class="payment-option flex items-center gap-2.5 cursor-pointer group">
+            <input type="radio" name="paymentMethod" value="visa" checked class="accent-pharmacy-600 w-4 h-4 shrink-0" />
+            <div class="flex-1 h-14 rounded-lg border-2 border-pharmacy-500 bg-pharmacy-50/30 flex items-center justify-center p-2 transition-colors">
+              <span class="text-lg font-black italic tracking-tight text-[#1A1F71]">VISA</span>
+            </div>
+          </label>
+
+          <!-- PayPal -->
+          <label class="payment-option flex items-center gap-2.5 cursor-pointer group">
+            <input type="radio" name="paymentMethod" value="paypal" class="accent-pharmacy-600 w-4 h-4 shrink-0" />
+            <div class="flex-1 h-14 rounded-lg border border-slate-200 bg-white flex flex-col items-center justify-center p-2 group-hover:border-pharmacy-500 transition-colors">
+              <span class="text-sm font-extrabold text-[#003087]">Pay<span class="text-[#0079C1]">Pal</span></span>
+            </div>
+          </label>
+
+          <!-- Cash on Delivery -->
+          <label class="payment-option flex items-center gap-2.5 cursor-pointer group">
+            <input type="radio" name="paymentMethod" value="cod" class="accent-pharmacy-600 w-4 h-4 shrink-0" />
+            <div class="flex-1 h-14 rounded-lg border border-slate-200 bg-white flex items-center justify-center p-2 text-center group-hover:border-pharmacy-500 transition-colors">
+              <span class="text-[11px] font-bold leading-tight text-slate-500 uppercase">Cash On<br />Delivery</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Card Details Fields (Mastercard / VISA) -->
+        <div id="card-fields" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="card-number" class="text-xs font-semibold text-slate-600 sm:w-28 shrink-0">Card number *</label>
+              <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4532 •••• •••• 1234" class="flex-1 px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="card-holder" class="text-xs font-semibold text-slate-600 sm:w-24 shrink-0">Cardholder *</label>
+              <input id="card-holder" type="text" placeholder="Name on card" class="flex-1 px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label class="text-xs font-semibold text-slate-600 sm:w-28 shrink-0">Expiry date *</label>
+              <div class="flex items-center gap-2 flex-1">
+                <select id="card-month" class="flex-1 px-2.5 py-2 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pharmacy-500">
+                  <option value="">Month</option>
+                </select>
+                <select id="card-year" class="flex-1 px-2.5 py-2 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pharmacy-500">
+                  <option value="">Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="card-cvc" class="text-xs font-semibold text-slate-600 sm:w-24 shrink-0">CVC *</label>
+              <div class="flex items-center gap-2 flex-1">
+                <input id="card-cvc" type="password" inputmode="numeric" maxlength="4" placeholder="•••" class="flex-1 px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
+                <span title="3-digit security code on the back of your card" class="w-5 h-5 rounded-full bg-slate-300 text-white text-[11px] font-bold flex items-center justify-center shrink-0 cursor-help">i</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-500 pt-1 cursor-pointer">
+            <input id="save-card-checkbox" type="checkbox" class="rounded border-slate-300 accent-pharmacy-600" />
+            <span>Save my details for future purchases</span>
+          </label>
+        </div>
+
+        <!-- PayPal Fields -->
+        <div id="paypal-fields" class="hidden p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
+          <p class="text-xs font-semibold text-slate-700">Enter your PayPal email to authorize secure payment:</p>
+          <input id="paypal-email" type="email" placeholder="paypal-account@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
+        </div>
+
+        <!-- Cash on Delivery Info -->
+        <div id="cod-fields" class="hidden p-4 rounded-xl bg-pharmacy-50 border border-emerald-200 text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-pharmacy-700">Cash on Delivery Selected</p>
+          <p class="text-xs text-slate-600">Pay in cash or mobile wallet directly to our delivery rider when your medicines arrive.</p>
+        </div>
+
+        <!-- Order Totals Summary -->
+        <div class="rounded-lg bg-slate-50 border border-slate-200/80 divide-y divide-slate-200 text-sm">
+          <div class="p-4 space-y-1.5">
+            <div class="flex items-center justify-between text-slate-600">
+              <span>Subtotal (<span id="summary-item-count">0</span> items)</span>
+              <span id="summary-subtotal" class="font-semibold text-slate-800">৳0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>Home delivery cost</span>
+              <span id="summary-delivery" class="font-medium text-slate-700">৳40</span>
+            </div>
+          </div>
+          <div class="px-4 py-3 flex items-center justify-between font-extrabold text-slate-900">
+            <span class="text-xs uppercase tracking-wider">Total Amount</span>
+            <span id="summary-total" class="text-base">৳0</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="back-to-step1-btn"
+            type="button"
+            class="sm:w-36 py-3.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold uppercase tracking-wide cursor-pointer"
+          >
+            ← Back
+          </button>
+          <button
+            type="submit"
+            class="flex-1 py-3.5 rounded-lg bg-[#19e6a8] hover:bg-pharmacy-500 text-slate-900 hover:text-white text-sm font-extrabold tracking-wide uppercase shadow-sm transition-colors cursor-pointer"
+          >
+            Confirm Payment
+          </button>
+        </div>
+      </form>
+
+      <!-- STEP 3: CONFIRMATION -->
+      <div id="step-3-panel" class="hidden p-6 sm:p-10 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-pharmacy-100 text-pharmacy-600 flex items-center justify-center text-3xl font-bold">✓</div>
+        <div class="space-y-1">
+          <h2 class="text-2xl font-extrabold text-slate-900">Payment Confirmed!</h2>
+          <p class="text-sm text-slate-600">Thank you for your order. Your medicines are being packed for express delivery.</p>
+        </div>
+
+        <div id="confirmation-details" class="max-w-md mx-auto text-left bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+          <!-- Populated by js/checkout.js -->
+        </div>
+
+        <div class="pt-2">
+          <a href="index.html" class="inline-block px-7 py-3 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold shadow-sm">
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-pharmacy-navy text-slate-400 text-xs py-5 text-center">
+    &copy; 2026 + Pharmacy • 256-Bit Encrypted Checkout
+  </footer>
+
+  <script src="js/checkout.js"></script>
+</body>
+</html>
