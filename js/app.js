@@ -44,7 +44,6 @@ const closeModalBtn = document.getElementById('close-modal-btn');
 
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
-const userBtn = document.getElementById('user-btn');
 
 const toastEl = document.getElementById('toast');
 const toastMsg = document.getElementById('toast-message');
@@ -466,32 +465,6 @@ function openServiceModal(serviceType) {
       `;
       document.getElementById('modal-done-btn').addEventListener('click', closeModal);
     });
-  } else if (serviceType === 'profile') {
-    openModal(
-      'My Pharmacy Account',
-      `
-      <div class="space-y-4">
-        <div class="flex items-center gap-3 p-3 rounded-xl bg-pharmacy-50 border border-emerald-100">
-          <div class="w-12 h-12 rounded-full bg-pharmacy-600 text-white flex items-center justify-center font-bold text-lg">U</div>
-          <div>
-            <p class="text-sm font-bold text-slate-900">Guest User</p>
-            <p class="text-xs text-slate-600">Sign in to sync orders &amp; prescriptions</p>
-          </div>
-        </div>
-        <form id="profile-form" class="space-y-3">
-          <input type="email" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
-          <input type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-pharmacy-500" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-pharmacy-600 hover:bg-pharmacy-700 text-white text-sm font-semibold cursor-pointer">Sign In</button>
-        </form>
-      </div>
-      `
-    );
-
-    document.getElementById('profile-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      closeModal();
-      showToast('Signed in successfully');
-    });
   } else if (serviceType === 'contact') {
     openModal(
       '24/7 Helpline & Support',
@@ -692,7 +665,6 @@ document.addEventListener('click', () => {
   });
 });
 
-userBtn.addEventListener('click', () => openServiceModal('profile'));
 closeModalBtn.addEventListener('click', closeModal);
 modalBackdrop.addEventListener('click', (e) => {
   if (e.target === modalBackdrop) closeModal();
