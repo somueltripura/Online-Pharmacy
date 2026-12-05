@@ -52,7 +52,19 @@ Online Pharmacy/
 ├── checkout.html        # Order summary & checkout page
 ├── signin.html          # User sign-in demo page
 └── Readme.Md            # Project documentation
+```
 
+---
+
+## 👥 Authors / Team Members
+Group: Q
+Project: Pharmacy Store
+
+| Name | Student ID | Department |
+|---|---|---|
+| **Somuel Tripura** | `252-0245-028` | Computer Science and Engineering (CSE) |
+| Md Rakibur Hassan | `252-0316-028` | Computer Science and Engineering (CSE) |
+| Md Rubel Hossen | `263-0080-028` | Computer Science and Engineering (CSE) |
 
 ---
 
