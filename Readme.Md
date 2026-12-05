@@ -56,18 +56,6 @@ Online Pharmacy/
 
 ---
 
-## 👥 Authors / Team Members
-Group: Q
-Project: Pharmacy Store
-
-| Name | Student ID | Department |
-|---|---|---|
-| **Somuel Tripura** | `252-0245-028` | Computer Science and Engineering (CSE) |
-| Md Rakibur Hassan | `252-0316-028` | Computer Science and Engineering (CSE) |
-| Md Rubel Hossen | `263-0080-028` | Computer Science and Engineering (CSE) |
-
----
-
 ## 📌 Note
 
 This is a **frontend demonstration project** created for academic purposes. No real financial transactions or backend database operations take place.
