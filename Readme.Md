@@ -54,3 +54,20 @@ Online Pharmacy/
 └── Readme.Md            # Project documentation
 
 
+---
+
+## 📌 Note
+
+This is a **frontend demonstration project** created for academic purposes. No real financial transactions or backend database operations take place.
+
+---
+
+## 👥 Authors / Team Members
+
+| Name | Student ID | Department |
+| :--- | :--- | :--- |
+| **Somuel Tripura** | `252-0245-028` | Computer Science and Engineering (CSE) |
+| **Md. Rakibur Hassan** | `252-0316-028` | Computer Science and Engineering (CSE) |
+| **Md.Rubel Hassen** | `263-0080-028` | Computer Science and Engineering (CSE) |
+
+
