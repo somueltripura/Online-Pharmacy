@@ -1,5 +1,9 @@
 # + Pharmacy - Your Trusted Online Medicine Store
 
+![Project Preview](assets/preview.png)
+
+🔗 **Live Demo:** [https://online-pharmacy-inky.vercel.app/](https://online-pharmacy-inky.vercel.app/)
+
 **+ Pharmacy** is a modern, responsive frontend web application designed to simulate an online pharmacy and healthcare store. Built as a university class project using **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript**, this project demonstrates clean UI/UX design, interactive client-side state management, and essential e-commerce workflows.
 
 ---
@@ -36,7 +40,7 @@ The primary goal of **+ Pharmacy** is to bridge the gap between users and health
 
 ```text
 Online Pharmacy/
-├── assets/              # Images, icons, and brand logo (logo.png)
+├── assets/              # Images, icons, preview screenshot, and brand logo (logo.png)
 ├── js/                  # Modular JavaScript files
 │   ├── app.js           # Core logic, search, filtering, cart & reminder features
 │   ├── checkout.js      # Checkout page calculations and form handling
@@ -48,3 +52,5 @@ Online Pharmacy/
 ├── checkout.html        # Order summary & checkout page
 ├── signin.html          # User sign-in demo page
 └── Readme.Md            # Project documentation
+
+
